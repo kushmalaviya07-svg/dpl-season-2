@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #05060a;
+  color: #e8eaf0;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(232, 185, 58, 0.35);
+  color: #fff;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0a0c12; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c9962a, #9a6f1c);
+  border-radius: 8px;
+}
+
+/* ---------- Typography helpers ---------- */
+.text-gold-gradient {
+  background: linear-gradient(115deg, #9a6f1c 0%, #e8b93a 30%, #fff3c4 50%, #e8b93a 70%, #9a6f1c 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShine 6s linear infinite;
+}
+
+@keyframes goldShine {
+  to { background-position: 200% center; }
+}
+
+.text-electric-glow {
+  color: #7dd3fc;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.55), 0 0 40px rgba(14, 165, 233, 0.3);
+}
+
+/* ---------- Glassmorphism ---------- */
+.glass {
+  background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.018));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+
+.glass-gold {
+  border: 1px solid rgba(232, 185, 58, 0.28);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 32px rgba(232,185,58,0.08), inset 0 1px 0 rgba(232,185,58,0.14);
+}
+
+/* ---------- Animated gradient border ---------- */
+.border-animated {
+  position: relative;
+}
+.border-animated::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(130deg, rgba(232,185,58,.7), rgba(14,165,233,.55), rgba(232,185,58,.15), rgba(232,185,58,.7));
+  background-size: 300% 300%;
+  animation: borderFlow 5s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+@keyframes borderFlow {
+  to { background-position: 300% center; }
+}
+
+/* ---------- Floodlights (fixed atmospheric layer) ---------- */
+.floodlight {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* ---------- Form inputs ---------- */
+.field {
+  @apply w-full rounded-xl bg-white/[0.045] border border-white/10 px-4 py-3 text-[15px] text-white placeholder-white/35 outline-none transition;
+}
+.field:focus {
+  border-color: rgba(232, 185, 58, 0.6);
+  box-shadow: 0 0 0 3px rgba(232, 185, 58, 0.14), 0 0 22px rgba(232,185,58,0.12);
+  background: rgba(255,255,255,0.06);
+}
+.field-error {
+  border-color: rgba(248, 113, 113, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(248,113,113,0.12) !important;
+}
+select.field option {
+  background: #10131c;
+  color: #fff;
+}
+
+/* ---------- Buttons ---------- */
+.btn-gold {
+  @apply relative inline-flex items-center justify-center gap-2 rounded-xl font-semibold tracking-wide transition-all duration-300 select-none;
+  background: linear-gradient(135deg, #f5d060 0%, #e8b93a 45%, #c9962a 100%);
+  color: #1a1206;
+  box-shadow: 0 10px 30px rgba(232, 185, 58, 0.28), inset 0 1px 0 rgba(255,255,255,0.5);
+}
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 42px rgba(232, 185, 58, 0.45), inset 0 1px 0 rgba(255,255,255,0.5);
+}
+.btn-gold:active:not(:disabled) { transform: translateY(0); }
+.btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white/85 transition hover:border-gold-500/50 hover:bg-white/[0.07] hover:text-white;
+}
+
+/* ---------- Shimmer line ---------- */
+.shimmer-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232,185,58,.8), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.6s linear infinite;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
