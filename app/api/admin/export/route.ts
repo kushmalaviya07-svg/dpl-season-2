@@ -183,7 +183,9 @@ export async function GET(req: Request) {
     sum.addRow(["Fees Pending", players.filter((p) => p.fee_status === "PENDING").length]);
     sum.addRow([]);
     sum.addRow(["Team-wise purchases:", ""]);
-    for (const [team, count] of teams) sum.addRow([team, count]);
+    teams.forEach((count, team) => {
+  sum.addRow([team, count]);
+});
   }
 
   const buffer = await wb.xlsx.writeBuffer();
