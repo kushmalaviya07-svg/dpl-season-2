@@ -38,20 +38,29 @@ export async function POST(req: Request) {
       );
     }
 
-    const contentType = req.headers.get("content-type") ?? "";
-    let fields: Record<string, unknown> = {};
-    let photo: File | null = null;
+    
+const contentType = req.headers.get("content-type") ?? "";
+let fields: Record<string, unknown> = {};
+let photo: File | null = null;
 
-    if (contentType.includes("multipart/form-data")) {
-      const form = await req.formData();
-      for (const [key, value] of form.entries()) {
-        if (key === "photo" && value instanceof File) photo = value;
-        else if (typeof value === "string") fields[key] = value;
-      }
-      fields.feeAgreed = form.get("feeAgreed") === "true";
-    } else {
-      fields = await req.json();
+if (contentType.includes("multipart/form-data")) {
+  const form = await req.formData();
+
+  // Read text fields
+  form.forEach((value, key) => {
+    if (key !== "photo" && typeof value === "string") {
+      fields[key] = value;
     }
+  });
+
+  // Read photo separately so TypeScript can correctly narrow its type
+  const photoValue = form.get("photo");
+
+  if (photoValue instanceof File && photoValue.size > 0) {
+    photo = photoValue;
+  }
+}
+
 
     // ---- Server-side validation ----
     const validation = validateRegistration(fields);
