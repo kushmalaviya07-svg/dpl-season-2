@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles, Shield } from "lucide-react";
+import { Shield, Sparkles, Award } from "lucide-react";
 
 interface Sponsor {
   id: string;
@@ -16,103 +16,123 @@ interface Props {
 }
 
 /**
- * Cinematic sponsor showcase.
- * Logos come from the API (Supabase public bucket when customized),
- * falling back to the bundled originals in /public/logos.
- * object-contain preserves original proportions.
+ * Official sponsor showcase with premium section headers.
+ * Title sponsor receives top visual priority; team sponsors in cards.
  */
 export default function Sponsors({ titleSponsor, teamSponsors }: Props) {
   return (
-    <section id="sponsors" className="relative z-10 mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:py-24">
+    <section id="sponsors" className="relative z-10 mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:py-28">
+      {/* PRESENTED BY */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.7 }}
-        className="text-center"
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className="relative text-center overflow-hidden rounded-3xl border-0 bg-black/40 py-16 sm:py-20"
       >
-        <p className="font-display text-sm tracking-[0.45em] text-gold-400">OUR PARTNERS</p>
-        <h2 className="mt-3 font-display text-4xl font-bold tracking-wide sm:text-5xl">
-          <span className="text-white/90">SPONSORED AND MANAGED BY</span>
-        </h2>
-        <p className="mt-4 font-display text-2xl tracking-[0.2em] text-gold-gradient sm:text-3xl">
-          DEVADHIRAJ YUVA MANDAL
-        </p>
-        <div className="shimmer-line mx-auto mt-6 w-52" />
-      </motion.div>
+        {/* Glow */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-amber-500/[0.06] to-transparent" />
 
-      {/* Title sponsor — big cinematic card */}
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.75, delay: 0.1 }}
-        className="glass glass-gold border-animated relative mx-auto mt-12 max-w-md overflow-hidden rounded-3xl p-10 text-center"
-      >
-        <div className="floodlight absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 bg-[radial-gradient(circle,rgba(232,185,58,0.18),transparent_60%)]" />
-        <p className="text-[11px] font-semibold tracking-[0.35em] text-electric-300">
-          TITLE SPONSOR & MANAGED BY
-        </p>
-        <motion.div
-          whileHover={{ scale: 1.04 }}
-          transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className="relative mx-auto mt-6"
-        >
-          <div className="absolute inset-0 -z-10 rounded-2xl bg-gold-500/15 blur-2xl" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={titleSponsor.url}
-            alt={titleSponsor.label}
-            className="mx-auto h-40 w-40 rounded-2xl object-contain"
-            loading="lazy"
-          />
-        </motion.div>
-        <p className="mt-6 font-display text-lg font-semibold tracking-[0.18em] text-white/90">
-          DEVADHIRAJ YUVA MANDAL
-        </p>
-      </motion.div>
-
-      {/* Team sponsors */}
-      <p className="mt-16 text-center font-display text-sm tracking-[0.4em] text-white/55">
-        <Sparkles size={14} className="mr-2 inline text-gold-400" />
-        TEAM SPONSORS
-      </p>
-
-      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {teamSponsors.map((s, i) => (
+        <div className="relative">
           <motion.div
-            key={s.id}
-            initial={{ opacity: 0, y: 36 }}
+            className="flex items-center justify-center gap-4 mb-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+          >
+            <div className="h-[1px] w-16 bg-gradient-to-r from-transparent to-amber-500/60" />
+            <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.45em] text-amber-300">
+              <Award size={14} /> PRESENTED BY
+            </span>
+            <div className="h-[1px] w-16 bg-gradient-to-l from-transparent to-amber-500/60" />
+          </motion.div>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 30, filter: "blur(12px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-amber-300"
+          >
+            DEVADHIRAJ YUVA MANDAL
+          </motion.h2>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mx-auto mt-10 h-44 w-44"
+          >
+            <div className="absolute inset-0 bg-amber-500/[0.12] blur-2xl" />
+            <div className="relative h-full rounded-2xl border border-amber-500/40 glass overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={titleSponsor.url}
+                alt="Devadhiraj Yuva Mandal"
+                className="h-full w-full object-contain"
+                loading="lazy"
+              />
+            </div>
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.6, delay: i * 0.09 }}
-            whileHover={{ y: -6 }}
-            className="glass group relative overflow-hidden rounded-2xl p-7 text-center transition-shadow hover:shadow-[0_20px_50px_rgba(232,185,58,0.12)]"
+            transition={{ duration: 0.7, delay: 0.5 }}
+            className="mt-6 max-w-2xl mx-auto text-sm sm:text-base text-amber-300/70"
           >
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-500/60 to-transparent opacity-0 transition group-hover:opacity-100" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={s.url}
-              alt={s.label}
-              className="mx-auto h-28 w-full object-contain transition duration-500 group-hover:scale-105"
-              loading="lazy"
-            />
-            <p className="mt-5 font-display text-sm font-medium tracking-[0.14em] text-white/75 transition group-hover:text-gold-300">
-              {s.label}
-            </p>
-          </motion.div>
-        ))}
-      </div>
+            The prestigious Devadhiraj Yuva Mandal proudly presents the DPL Season 2 — an
+            extraordinary cricket showcase where legends are forged and glory begins.
+          </motion.p>
+        </div>
+      </motion.div>
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.3 }}
-        className="mt-10 flex items-center justify-center gap-2 text-center text-xs text-white/35"
-      >
-        <Shield size={13} /> Official sponsor logos are managed by the tournament administrators.
-      </motion.p>
+      {/* Team Sponsors */}
+      {teamSponsors && teamSponsors.length > 0 && (
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-20"
+        >
+          <div className="flex items-center justify-center gap-4 mb-10">
+            <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-amber-500/60" />
+            <h3 className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.35em] text-amber-300">
+              <Sparkles size={14} /> OFFICIAL SPONSORS &amp; PARTNERS
+            </h3>
+            <div className="h-[1px] w-12 bg-gradient-to-l from-transparent to-amber-500/60" />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {teamSponsors.map((s, i) => (
+              <motion.div
+                key={s.id}
+                initial={{ opacity: 0, y: 40, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -8 }}
+                className="relative overflow-hidden rounded-2xl border border-amber-500/25 bg-white/[0.03] backdrop-blur-lg p-8 transition-all duration-500 hover:border-amber-500/60 hover:bg-white/[0.06]"
+              >
+                <div className="absolute inset-0 bg-gradient-to-t from-transparent via-amber-500/[0.04] to-transparent" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={s.url}
+                  alt={s.label}
+                  className="mx-auto h-24 w-44 object-contain transition duration-500 hover:scale-105"
+                  loading="lazy"
+                />
+                <p className="mt-4 text-xs font-semibold tracking-[0.2em] text-amber-300/80 uppercase">
+                  {s.label}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      )}
     </section>
   );
 }
