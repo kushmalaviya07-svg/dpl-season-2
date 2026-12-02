@@ -106,7 +106,7 @@ export default function RegistrationForm() {
       fd.append("age", form.age);
       fd.append("role", form.role);
       fd.append("mobile", form.mobile.replace(/\D/g, ""));
-      fd.append("feeAgreed", "true");
+      fd.append("feeAgreed", String(feeAgreed));
       if (isMinor) {
         fd.append("guardianName", form.guardianName.trim());
         fd.append("guardianMobile", form.guardianMobile.replace(/\D/g, ""));
@@ -453,10 +453,7 @@ export default function RegistrationForm() {
             <input
               type="checkbox"
               checked={feeAgreed}
-              onChange={(e) => {
-                setFeeAgreed(e.target.checked);
-                setErrors((er) => { const { feeAgreed: _f, ...rest } = er; return rest; });
-              }}
+              onChange={(e) => setFeeAgreed(e.target.checked)}
               className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-[#e8b93a]"
             />
             <span>

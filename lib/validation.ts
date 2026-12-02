@@ -42,7 +42,8 @@ export function validateRegistration(body: Record<string, unknown>): ValidationR
   const ageRaw = body.age;
   const role = str(body.role);
   const mobile = str(body.mobile).replace(/\D/g, "");
-  const feeAgreed = body.feeAgreed === true;
+  const feeAgreed =
+  body.feeAgreed === true || body.feeAgreed === "true";
   const guardianName = str(body.guardianName);
   const guardianMobile = str(body.guardianMobile).replace(/\D/g, "");
 
