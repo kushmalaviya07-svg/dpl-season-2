@@ -68,7 +68,7 @@ export default function Atmosphere() {
       };
       const sway = Math.sin(now / 4200) * 40;
       beam(W * 0.12 + sway, W * 0.16, 0.05, "rgba(255,241,196,A)");
-      beam(W * 0.88 + sway, -W * 0.16, 0.04, "rgba(255,146,60,A)");
+      beam(W * 0.88 + sway, -W * 0.16, 0.04, "rgba(125,211,252,A)");
 
       // ---- Drifting smoke ----
       smokeT += 0.0016;
@@ -96,8 +96,8 @@ export default function Atmosphere() {
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.gold
           ? `rgba(232,185,58,${p.a})`
-          : `rgba(255,146,60,${p.a})`;
-        ctx.shadowColor = p.gold ? "rgba(232,185,58,0.8)" : "rgba(255,146,60,0.8)";
+          : `rgba(125,211,252,${p.a})`;
+        ctx.shadowColor = p.gold ? "rgba(232,185,58,0.8)" : "rgba(56,189,248,0.8)";
         ctx.shadowBlur = 6;
         ctx.fill();
         ctx.shadowBlur = 0;

@@ -102,7 +102,7 @@ body {
 }
 .field:focus {
   border-color: rgba(232, 185, 58, 0.6);
-  box-shadow: 0 0 0 3px rgba(232, 185, 58, 0.14), 0 0 22px rgba(232,185,58,0.12);
+  box-shadow: 0 0 0 3px rgba(232,185,58,0.14), 0 0 22px rgba(232,185,58,0.12);
   background: rgba(255,255,255,0.06);
 }
 .field-error {
